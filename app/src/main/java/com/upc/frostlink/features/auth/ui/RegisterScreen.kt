@@ -114,6 +114,8 @@ fun RegisterScreen(
                     onPasswordChange = viewModel::onPasswordChange,
                     confirmPassword = uiState.confirmPassword,
                     onConfirmPasswordChange = viewModel::onConfirmPasswordChange,
+                    userType = uiState.userType,
+                    onUserTypeChange = viewModel::onUserTypeChange,
                     onRegisterClick = viewModel::register,
                     onBackToLoginClick = onNavigateToLogin,
                     isLoading = uiState.isLoading,

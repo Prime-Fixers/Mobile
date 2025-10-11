@@ -3,6 +3,7 @@ package com.upc.frostlink.features.auth.data.repositoryimpl
 import com.upc.frostlink.features.auth.domain.model.LoginRequest
 import com.upc.frostlink.features.auth.domain.model.RegisterRequest
 import com.upc.frostlink.features.auth.domain.model.User
+import com.upc.frostlink.features.auth.domain.model.UserType
 import com.upc.frostlink.features.auth.domain.repository.AuthRepository
 import com.upc.frostlink.shared.utils.Result
 import kotlinx.coroutines.delay
@@ -26,6 +27,7 @@ class AuthRepositoryImpl @Inject constructor() : AuthRepository {
                 fullName = "Admin User",
                 username = request.username,
                 email = "admin@frostlink.com",
+                userType = UserType.CLIENT,
                 isAuthenticated = true
             )
             currentUser = user
@@ -45,6 +47,7 @@ class AuthRepositoryImpl @Inject constructor() : AuthRepository {
             fullName = request.fullName,
             username = request.username,
             email = request.email,
+            userType = request.userType,
             isAuthenticated = true
         )
         currentUser = user
