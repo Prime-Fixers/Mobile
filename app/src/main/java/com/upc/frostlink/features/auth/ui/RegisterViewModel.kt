@@ -3,6 +3,7 @@ package com.upc.frostlink.features.auth.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upc.frostlink.features.auth.domain.model.RegisterRequest
+import com.upc.frostlink.features.auth.domain.model.UserType
 import com.upc.frostlink.features.auth.domain.usecase.RegisterUseCase
 import com.upc.frostlink.shared.utils.Result
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,6 +41,10 @@ class RegisterViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(confirmPassword = confirmPassword)
     }
     
+    fun onUserTypeChange(userType: UserType) {
+        _uiState.value = _uiState.value.copy(userType = userType)
+    }
+    
     fun register() {
         val currentState = _uiState.value
         val request = RegisterRequest(
@@ -47,7 +52,8 @@ class RegisterViewModel @Inject constructor(
             username = currentState.username,
             email = currentState.email,
             password = currentState.password,
-            confirmPassword = currentState.confirmPassword
+            confirmPassword = currentState.confirmPassword,
+            userType = currentState.userType
         )
         
         _uiState.value = currentState.copy(isLoading = true, errorMessage = null)
@@ -87,6 +93,7 @@ data class RegisterUiState(
     val email: String = "",
     val password: String = "",
     val confirmPassword: String = "",
+    val userType: UserType = UserType.CLIENT,
     val isLoading: Boolean = false,
     val isRegistrationSuccessful: Boolean = false,
     val errorMessage: String? = null,

@@ -5,8 +5,14 @@ data class User(
     val fullName: String,
     val username: String,
     val email: String,
+    val userType: UserType,
     val isAuthenticated: Boolean = false
 )
+
+enum class UserType {
+    CLIENT,
+    COMPANY
+}
 
 data class LoginRequest(
     val username: String,
@@ -18,6 +24,7 @@ data class RegisterRequest(
     val username: String,
     val email: String,
     val password: String,
-    val confirmPassword: String
+    val confirmPassword: String,
+    val userType: UserType
 )
 
