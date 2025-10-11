@@ -13,6 +13,8 @@ import com.upc.frostlink.features.auth.ui.LoginScreen
 import com.upc.frostlink.features.auth.ui.RegisterScreen
 import com.upc.frostlink.features.home.ui.HomeScreen
 import com.upc.frostlink.features.machines.ui.MachinesScreen
+import com.upc.frostlink.features.machines.ui.ManageEquipmentsScreen
+import com.upc.frostlink.features.machines.ui.AddEquipmentScreen
 import com.upc.frostlink.features.rent.ui.RentScreen
 import com.upc.frostlink.features.contact.ui.ContactScreen
 import com.upc.frostlink.features.account.ui.AccountScreen
@@ -83,6 +85,36 @@ fun FrostLinkApp() {
                 currentRoute = "machines",
                 onNavigate = { route ->
                     navController.navigate(route)
+                },
+                onNavigateToManage = {
+                    navController.navigate("manage_equipments")
+                },
+                onNavigateToAdd = {
+                    navController.navigate("add_equipment")
+                }
+            )
+        }
+        
+        composable("manage_equipments") {
+            ManageEquipmentsScreen(
+                currentRoute = "machines",
+                onNavigate = { route ->
+                    navController.navigate(route)
+                },
+                onNavigateToAdd = {
+                    navController.navigate("add_equipment")
+                }
+            )
+        }
+        
+        composable("add_equipment") {
+            AddEquipmentScreen(
+                currentRoute = "machines",
+                onNavigate = { route ->
+                    navController.navigate(route)
+                },
+                onNavigateBack = {
+                    navController.popBackStack()
                 }
             )
         }
