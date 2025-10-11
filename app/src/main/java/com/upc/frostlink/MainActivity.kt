@@ -11,6 +11,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.upc.frostlink.features.auth.ui.LoginScreen
 import com.upc.frostlink.features.auth.ui.RegisterScreen
+import com.upc.frostlink.features.home.ui.HomeScreen
+import com.upc.frostlink.features.machines.ui.MachinesScreen
+import com.upc.frostlink.features.rent.ui.RentScreen
+import com.upc.frostlink.features.contact.ui.ContactScreen
+import com.upc.frostlink.features.account.ui.AccountScreen
 import com.upc.frostlink.ui.theme.FrostLinkTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -41,7 +46,9 @@ fun FrostLinkApp() {
                     navController.navigate("register")
                 },
                 onLoginSuccess = {
-                    // TODO: Navigate to home screen
+                    navController.navigate("home") {
+                        popUpTo("login") { inclusive = true }
+                    }
                 },
                 onForgotPassword = {
                     // TODO: Handle forgot password
@@ -55,7 +62,54 @@ fun FrostLinkApp() {
                     navController.popBackStack()
                 },
                 onRegistrationSuccess = {
-                    // TODO: Navigate to home screen
+                    navController.navigate("home") {
+                        popUpTo("register") { inclusive = true }
+                    }
+                }
+            )
+        }
+        
+        composable("home") {
+            HomeScreen(
+                currentRoute = "home",
+                onNavigate = { route ->
+                    navController.navigate(route)
+                }
+            )
+        }
+        
+        composable("machines") {
+            MachinesScreen(
+                currentRoute = "machines",
+                onNavigate = { route ->
+                    navController.navigate(route)
+                }
+            )
+        }
+        
+        composable("rent") {
+            RentScreen(
+                currentRoute = "rent",
+                onNavigate = { route ->
+                    navController.navigate(route)
+                }
+            )
+        }
+        
+        composable("contact") {
+            ContactScreen(
+                currentRoute = "contact",
+                onNavigate = { route ->
+                    navController.navigate(route)
+                }
+            )
+        }
+        
+        composable("account") {
+            AccountScreen(
+                currentRoute = "account",
+                onNavigate = { route ->
+                    navController.navigate(route)
                 }
             )
         }
